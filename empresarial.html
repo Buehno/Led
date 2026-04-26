@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Seguro Empresarial em São Paulo — LED Corretora. Porto Seguro, Allianz, Tokio Marine, Zurich. Proteja seu negócio. (11) 4586-3330."/>
+  <title>Seguro Empresarial | LED Corretora de Seguros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--navy:#0b1f3a;--blue-d:#0f2d5e;--blue-m:#1a4a9e;--blue:#2563eb;--cyan:#00c6d4;--gold:#f59e0b;--white:#fff;--g50:#f8fafc;--g200:#e2e8f0;--g600:#475569;--dark:#0b1f3a;--page:#0891b2;--page-d:#164e63}
+    html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+    #nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .4s}
+    #nav.sc{background:rgba(11,31,58,.97);backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 4px 30px rgba(0,0,0,.35)}
+    .nw{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+    .logo-mark{width:46px;height:46px;background:linear-gradient(135deg,var(--blue-m),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px}
+    .logo-text{color:#fff;font-weight:800;font-size:1.2rem;line-height:1.1}
+    .logo-text small{display:block;font-size:.65rem;font-weight:400;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+    .nl{display:flex;align-items:center;gap:4px;list-style:none}
+    .nl a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.875rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all .2s}
+    .nl a:hover,.nl a.act{color:#fff;background:rgba(255,255,255,.1)}
+    .nav-wa{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue-m),var(--blue));color:#fff;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.875rem;text-decoration:none;transition:all .3s;white-space:nowrap}
+    .nav-wa:hover{transform:translateY(-2px)}
+    .hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+    .hb span{width:22px;height:2px;background:#fff;border-radius:2px}
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80') center/cover no-repeat;opacity:.16}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(130deg,rgba(11,31,58,.98) 0%,rgba(22,78,99,.85) 60%,rgba(8,145,178,.25) 100%)}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:70px 70px}
+    .hw{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:55% 45%;gap:60px;align-items:center}
+    .bc{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+    .bc a,.bc span{font-size:.82rem;color:rgba(255,255,255,.45);text-decoration:none}
+    .bc a:hover{color:var(--page)}.bc .cur{color:var(--page);font-weight:600}.bc .sep{color:rgba(255,255,255,.15)}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(8,145,178,.15);border:1px solid rgba(8,145,178,.4);color:#67e8f9;padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,#67e8f9,var(--page));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:36px;max-width:500px}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--page-d),var(--page));color:#fff;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 8px 28px rgba(8,145,178,.4);transition:all .3s;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+    .btn-p:hover{transform:translateY(-3px)}
+    .btn-o{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.25);transition:all .3s}
+    .btn-o:hover{border-color:var(--page);color:var(--page)}
+    .hero-trust{display:flex;gap:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+    .ht-num{font-size:1.8rem;font-weight:800;color:#fff;line-height:1}
+    .ht-num span{color:var(--page)}
+    .ht-label{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:3px}
+    .hero-card{background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px}
+    .hc-title{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+    .hc-badge{background:rgba(8,145,178,.2);border:1px solid rgba(8,145,178,.4);color:#67e8f9;font-size:.68rem;font-weight:700;padding:4px 12px;border-radius:50px}
+    .seg-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .seg-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;transition:all .3s;text-decoration:none}
+    .seg-btn:hover{background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.4)}
+    .sb-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--page-d),var(--page));display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+    .sb-text{color:rgba(255,255,255,.8);font-size:.8rem;font-weight:600}
+    section{padding:96px 0}
+    .cnt{max-width:1280px;margin:0 auto;padding:0 24px}
+    .lbl{display:inline-block;color:var(--page-d);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    .ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;color:var(--dark);line-height:1.2;margin-bottom:14px}
+    .sub{font-size:1rem;color:var(--g600);line-height:1.7;max-width:580px}
+    .tc{text-align:center}.tc .sub{margin:0 auto}
+    .partners-bg{background:var(--g50)}
+    .sec-hd{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:52px}
+    .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+    .partner-card{background:#fff;border:1px solid var(--g200);border-radius:20px;padding:28px 20px;text-align:center;transition:all .35s;position:relative;overflow:hidden}
+    .partner-card:hover{border-color:var(--page);box-shadow:0 20px 50px rgba(8,145,178,.1);transform:translateY(-5px)}
+    .partner-card.featured{border-color:var(--gold);background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+    .partner-logo{width:80px;height:80px;border-radius:20px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+    .partner-name{font-weight:800;font-size:1rem;color:var(--dark);margin-bottom:6px}
+    .partner-desc{font-size:.8rem;color:var(--g600);line-height:1.5;margin-bottom:14px}
+    .partner-tag{display:inline-block;background:rgba(8,145,178,.1);color:var(--page-d);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:50px;border:1px solid rgba(8,145,178,.2)}
+    .feat-badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#fff;font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:50px}
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+    .prod-card{background:#fff;border:1px solid var(--g200);border-radius:20px;padding:28px;transition:all .35s;position:relative;overflow:hidden}
+    .prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--page-d),var(--page))}
+    .prod-card:hover{border-color:var(--page);box-shadow:0 20px 50px rgba(8,145,178,.1);transform:translateY(-4px)}
+    .prod-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--page-d),var(--page));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin-bottom:18px}
+    .prod-card h3{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:8px}
+    .prod-card p{font-size:.85rem;color:var(--g600);line-height:1.6;margin-bottom:16px}
+    .prod-feats{list-style:none;display:flex;flex-direction:column;gap:7px}
+    .prod-feats li{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--g600)}
+    .prod-feats li i{color:var(--page);font-size:.7rem}
+    .hiw-bg{background:var(--g50)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px;position:relative}
+    .steps::before{content:'';position:absolute;top:40px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--page-d),var(--page));z-index:0}
+    .step{text-align:center;position:relative;z-index:1}
+    .step-n{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--page-d),var(--page));color:#fff;font-size:1.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 28px rgba(8,145,178,.35)}
+    .step h4{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:8px}
+    .step p{font-size:.875rem;color:var(--g600);line-height:1.6}
+    .docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+    .doc-card{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px;display:flex;align-items:flex-start;gap:16px;transition:all .3s}
+    .doc-card:hover{border-color:var(--page);box-shadow:0 12px 36px rgba(8,145,178,.1)}
+    .doc-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,rgba(8,145,178,.12),rgba(22,78,99,.08));display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--page-d);flex-shrink:0}
+    .doc-card h4{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+    .doc-card p{font-size:.82rem;color:var(--g600);line-height:1.5}
+    .faq-wrap{max-width:800px;margin:44px auto 0}
+    .faq-item{border:1px solid var(--g200);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:all .3s}
+    .faq-item.open{border-color:var(--page);box-shadow:0 8px 24px rgba(8,145,178,.1)}
+    .faq-q{padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .faq-q h4{font-size:.95rem;font-weight:700;color:var(--dark);flex:1}
+    .faq-icon{width:28px;height:28px;border-radius:50%;background:rgba(8,145,178,.1);display:flex;align-items:center;justify-content:center;color:var(--page-d);font-size:.75rem;transition:transform .3s;flex-shrink:0}
+    .faq-item.open .faq-icon{transform:rotate(180deg);background:var(--page);color:#fff}
+    .faq-a{display:none;padding:0 24px 20px}
+    .faq-a p{font-size:.88rem;color:var(--g600);line-height:1.7}
+    .faq-item.open .faq-a{display:block}
+    .cta-sec{background:linear-gradient(135deg,var(--navy) 0%,var(--blue-d) 50%,rgba(22,78,99,.45) 100%);position:relative;overflow:hidden}
+    .cta-inner{position:relative;z-index:1;text-align:center}
+    .cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;color:#fff;margin-bottom:16px}
+    .cta-inner p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.7;max-width:540px;margin:0 auto 36px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .cta-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:16px 32px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 8px 28px rgba(37,211,102,.35);transition:all .3s}
+    .cta-wa:hover{transform:translateY(-3px)}
+    .cta-tel{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);color:#fff;padding:16px 32px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem}
+    footer{background:var(--navy);padding:70px 0 30px;border-top:1px solid rgba(255,255,255,.06)}
+    .ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+    .ft-desc{color:rgba(255,255,255,.45);font-size:.875rem;line-height:1.7;margin-bottom:20px}
+    .ft-social{display:flex;gap:10px}
+    .fs{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:all .3s;font-size:.9rem}
+    .fs:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+    .ft-col h5{color:#fff;font-size:.875rem;font-weight:700;margin-bottom:18px}
+    .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .ft-col ul a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.85rem;transition:color .2s}
+    .ft-col ul a:hover{color:var(--cyan)}
+    .ft-contact{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+    .ft-contact i{color:var(--cyan);font-size:.9rem;margin-top:2px;flex-shrink:0;width:16px}
+    .ft-contact a,.ft-contact span{color:rgba(255,255,255,.45);font-size:.85rem;text-decoration:none;transition:color .2s;line-height:1.5}
+    .ft-contact a:hover{color:var(--cyan)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+    .ft-bottom p,.ft-bottom a{color:rgba(255,255,255,.3);font-size:.8rem;text-decoration:none}
+    .ft-bottom a:hover{color:var(--cyan)}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;text-decoration:none;box-shadow:0 6px 28px rgba(37,211,102,.5);animation:wapulse 2.5s ease-in-out infinite}
+    @keyframes wapulse{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.3)}50%{box-shadow:0 6px 28px rgba(37,211,102,.5),0 0 0 14px rgba(37,211,102,0)}}
+    @media(max-width:1024px){.hw{grid-template-columns:1fr;gap:40px}.hw .hero-card{display:none}.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}.products-grid{grid-template-columns:1fr 1fr}.sec-hd{grid-template-columns:1fr}.docs-grid{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr;gap:32px}}
+    @media(max-width:768px){.nl{display:none}.hb{display:flex}.products-grid{grid-template-columns:1fr}.docs-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.ft{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nw">
+    <a class="logo" href="index.html"><div class="logo-mark">LED</div><div class="logo-text">LED Corretora<small>de Seguros</small></div></a>
+    <ul class="nl">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="saude.html">Saúde</a></li>
+      <li><a href="auto.html">Auto</a></li>
+      <li><a href="residencial.html">Residencial</a></li>
+      <li><a href="vida.html">Vida</a></li>
+      <li><a href="empresarial.html" class="act">Empresarial</a></li>
+    </ul>
+    <a class="nav-wa" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20empresarial." target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar Agora</a>
+    <div class="hb" id="hb"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-ov"></div><div class="hero-grid"></div>
+  <div class="hw">
+    <div>
+      <div class="bc"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">Seguro Empresarial</span></div>
+      <div class="hero-badge"><i class="fa-solid fa-building"></i> Empresas &amp; Negócios</div>
+      <h1>Proteja sua Empresa com a <em>Cobertura Certa</em></h1>
+      <p>Soluções completas de seguros para empresas de todos os portes — do MEI à grande empresa. Patrimônio, responsabilidade civil, vida em grupo, frota e muito mais com as melhores seguradoras do país.</p>
+      <div class="hero-btns">
+        <a class="btn-p" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20empresarial!" target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar pelo WhatsApp</a>
+        <a class="btn-o" href="tel:1145863330"><i class="fa-solid fa-phone"></i> (11) 4586-3330</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="ht-num">4<span>+</span></div><div class="ht-label">Seguradoras Parceiras</div></div>
+        <div><div class="ht-num">500<span>+</span></div><div class="ht-label">Empresas Atendidas</div></div>
+        <div><div class="ht-num">15<span>+</span></div><div class="ht-label">Anos de Experiência</div></div>
+        <div><div class="ht-num">100<span>%</span></div><div class="ht-label">Personalizado</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-title">Seguros para Empresas <span class="hc-badge">COMPLETO</span></div>
+      <div class="seg-nav">
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-building"></i></div><span class="sb-text">Patrimônio</span></div>
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-scale-balanced"></i></div><span class="sb-text">Responsabilidade Civil</span></div>
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-users"></i></div><span class="sb-text">Vida em Grupo</span></div>
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-car"></i></div><span class="sb-text">Frota de Veículos</span></div>
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-heart-pulse"></i></div><span class="sb-text">Saúde Empresarial</span></div>
+        <div class="seg-btn"><div class="sb-icon"><i class="fa-solid fa-laptop"></i></div><span class="sb-text">Equipamentos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners-bg">
+  <div class="cnt">
+    <div class="sec-hd">
+      <div data-aos="fade-right">
+        <span class="lbl">Seguradoras Parceiras</span>
+        <h2 class="ttl">Os Maiores Grupos <br/>Seguradores do Brasil</h2>
+        <p class="sub">Trabalhamos com as seguradoras líderes de mercado para garantir a melhor cobertura e o melhor preço para o seu negócio.</p>
+      </div>
+      <div data-aos="fade-left">
+        <div style="background:linear-gradient(135deg,rgba(8,145,178,.08),rgba(22,78,99,.05));border:1px solid rgba(8,145,178,.2);border-radius:20px;padding:28px">
+          <h4 style="font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:12px">Por que escolher a LED para sua empresa?</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Diagnóstico de riscos empresariais</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Soluções para todos os portes</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Gestão centralizada da apólice</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Suporte jurídico em sinistros</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Renovação automática e assessoria</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card featured" data-aos="fade-up" data-aos-delay="0">
+        <span class="feat-badge">⭐ PARCEIRO PRINCIPAL</span>
+        <div class="partner-logo" style="background:linear-gradient(135deg,#003399,#0052cc)"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="partner-name">Porto Seguro</div>
+        <div class="partner-desc">Maior seguradora do Brasil em patrimônio empresarial. Soluções completas para todos os tamanhos de empresa.</div>
+        <span class="partner-tag">Líder de Mercado</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#003366,#0066b3)"><i class="fa-solid fa-building-shield"></i></div>
+        <div class="partner-name">Allianz</div>
+        <div class="partner-desc">Referência global em seguros corporativos. Excelência em grandes riscos e soluções personalizadas.</div>
+        <span class="partner-tag">Global</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#990000,#cc3300)"><i class="fa-solid fa-fire-flame-curved"></i></div>
+        <div class="partner-name">Tokio Marine</div>
+        <div class="partner-desc">Especialista em seguros empresariais e riscos industriais. Tradição centenária e solidez financeira.</div>
+        <span class="partner-tag">Especialista</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#004d40,#00897b)"><i class="fa-solid fa-landmark"></i></div>
+        <div class="partner-name">Zurich</div>
+        <div class="partner-desc">Grupo suíço líder em seguros empresariais com atuação em mais de 200 países. Confiabilidade global.</div>
+        <span class="partner-tag">Internacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up">
+      <span class="lbl">Produtos</span>
+      <h2 class="ttl">Soluções para cada Negócio</h2>
+      <p class="sub">Do MEI à grande empresa, temos a cobertura certa para proteger seu patrimônio, funcionários e operações.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="prod-icon"><i class="fa-solid fa-building"></i></div>
+        <h3>Seguro Patrimonial</h3>
+        <p>Proteção completa para instalações, equipamentos, estoques e conteúdo do estabelecimento.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>Incêndio e explosão</li>
+          <li><i class="fa-solid fa-check"></i>Roubo e furto</li>
+          <li><i class="fa-solid fa-check"></i>Danos elétricos</li>
+          <li><i class="fa-solid fa-check"></i>Fenômenos naturais</li>
+        </ul>
+      </div>
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="prod-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3>Responsabilidade Civil</h3>
+        <p>Proteção contra danos a terceiros causados por produtos, serviços ou atividades da empresa.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>RC do estabelecimento</li>
+          <li><i class="fa-solid fa-check"></i>RC de produtos</li>
+          <li><i class="fa-solid fa-check"></i>RC profissional</li>
+          <li><i class="fa-solid fa-check"></i>D&O (diretores)</li>
+        </ul>
+      </div>
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="prod-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Benefícios Corporativos</h3>
+        <p>Plano de saúde, vida em grupo e odontológico para seus colaboradores. Atraia e retenha talentos.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>Saúde coletiva PME</li>
+          <li><i class="fa-solid fa-check"></i>Vida em grupo</li>
+          <li><i class="fa-solid fa-check"></i>Plano odontológico</li>
+          <li><i class="fa-solid fa-check"></i>A partir de 2 vidas</li>
+        </ul>
+      </div>
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="prod-icon"><i class="fa-solid fa-car-side"></i></div>
+        <h3>Frota de Veículos</h3>
+        <p>Gestão e cobertura simplificada para toda a frota da empresa, com desconto por volume.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>Gestão centralizada</li>
+          <li><i class="fa-solid fa-check"></i>Cobertura completa</li>
+          <li><i class="fa-solid fa-check"></i>Assistência 24h</li>
+          <li><i class="fa-solid fa-check"></i>Desconto por escala</li>
+        </ul>
+      </div>
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="prod-icon"><i class="fa-solid fa-laptop"></i></div>
+        <h3>Equipamentos Eletrônicos</h3>
+        <p>Proteção para computadores, servidores, câmeras e equipamentos de alto valor da empresa.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>Danos acidentais</li>
+          <li><i class="fa-solid fa-check"></i>Roubo e furto</li>
+          <li><i class="fa-solid fa-check"></i>Danos elétricos</li>
+          <li><i class="fa-solid fa-check"></i>Cobertura portáteis</li>
+        </ul>
+      </div>
+      <div class="prod-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="prod-icon"><i class="fa-solid fa-truck"></i></div>
+        <h3>Transportes</h3>
+        <p>Cobertura de cargas transportadas por qualquer modal — rodoviário, aéreo, marítimo ou ferroviário.</p>
+        <ul class="prod-feats">
+          <li><i class="fa-solid fa-check"></i>Carga transportada</li>
+          <li><i class="fa-solid fa-check"></i>Avaria, roubo e acidentes</li>
+          <li><i class="fa-solid fa-check"></i>Cobertura nacional</li>
+          <li><i class="fa-solid fa-check"></i>Cobertura internacional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hiw-bg">
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up">
+      <span class="lbl">Processo</span>
+      <h2 class="ttl">Como Funciona?</h2>
+      <p class="sub">Cuidamos de toda a gestão de seguros da sua empresa. Veja como é simples:</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-aos="fade-up" data-aos-delay="0"><div class="step-n">1</div><h4>Diagnóstico de riscos</h4><p>Nossa equipe realiza um levantamento completo dos riscos e necessidades da sua empresa.</p></div>
+      <div class="step" data-aos="fade-up" data-aos-delay="100"><div class="step-n">2</div><h4>Proposta personalizada</h4><p>Comparamos as melhores opções de cobertura e preço entre as principais seguradoras.</p></div>
+      <div class="step" data-aos="fade-up" data-aos-delay="200"><div class="step-n">3</div><h4>Contratação e implantação</h4><p>Gerenciamos toda a documentação e implantação das apólices sem burocracia para você.</p></div>
+      <div class="step" data-aos="fade-up" data-aos-delay="300"><div class="step-n">4</div><h4>Gestão contínua</h4><p>Assessoria permanente, renovações automáticas e suporte em sinistros o ano todo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up"><span class="lbl">Documentação</span><h2 class="ttl">Documentos Necessários</h2></div>
+    <div class="docs-grid">
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="0"><div class="doc-icon"><i class="fa-solid fa-file-contract"></i></div><div><h4>CNPJ e Contrato Social</h4><p>CNPJ ativo e contrato social ou estatuto da empresa. Necessário para identificação do segurado.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="60"><div class="doc-icon"><i class="fa-solid fa-id-card"></i></div><div><h4>RG/CPF dos Sócios</h4><p>Documentos dos sócios administradores da empresa para formalização do contrato.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="120"><div class="doc-icon"><i class="fa-solid fa-map-location-dot"></i></div><div><h4>Endereço do Estabelecimento</h4><p>Endereço completo e tipo de imóvel (próprio ou locado). Para seguro patrimonial e incêndio.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="180"><div class="doc-icon"><i class="fa-solid fa-chart-bar"></i></div><div><h4>Faturamento Anual</h4><p>Faturamento do último exercício para cálculo do prêmio de RC e produtos de grande porte.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="240"><div class="doc-icon"><i class="fa-solid fa-warehouse"></i></div><div><h4>Valor do Patrimônio</h4><p>Inventário de equipamentos, estoques e benfeitorias para definição das coberturas patrimoniais.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="300"><div class="doc-icon"><i class="fa-solid fa-users-gear"></i></div><div><h4>Relação de Funcionários</h4><p>Número e lista de funcionários para cotação de benefícios (saúde, vida, odonto em grupo).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--g50)">
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up"><span class="lbl">Dúvidas</span><h2 class="ttl">Perguntas Frequentes</h2></div>
+    <div class="faq-wrap">
+      <div class="faq-item open" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>Qual seguro é obrigatório para empresas?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>O seguro incêndio é obrigatório para imóveis comerciais alugados (exigido pela Lei 8.245/91). Empresas de transporte também têm obrigatoriedade de RC. Outros seguros, embora não obrigatórios por lei, são exigidos em contratos com grandes empresas e licitações.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>MEI e microempresas também podem contratar?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Sim! Temos soluções para todos os portes: MEI, microempresas, PMEs e grandes empresas. Os planos são adaptados ao tamanho e atividade de cada negócio, com coberturas e preços acessíveis.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>O seguro empresarial cobre equipamentos importados?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Sim! Equipamentos nacionais e importados podem ser segurados. É necessário apresentar nota fiscal ou laudo de avaliação para equipamentos de alto valor. Coberturas podem incluir transporte, instalação e operação.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>Como é feita a gestão de múltiplas apólices?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>A LED gerencia todas as suas apólices centralizando informações, vencimentos e renovações. Você recebe um relatório consolidado e tem um consultor dedicado para atendimento e sinistros.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cnt">
+    <div class="cta-inner" data-aos="fade-up">
+      <h2>Proteja seu negócio agora</h2>
+      <p>Consultoria gratuita e personalizada para empresas de todos os portes. Solicite uma proposta.</p>
+      <div class="cta-btns">
+        <a class="cta-wa" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20empresarial!" target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar via WhatsApp</a>
+        <a class="cta-tel" href="tel:1145863330"><i class="fa-solid fa-phone"></i> (11) 4586-3330</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cnt">
+    <div class="ft">
+      <div>
+        <a class="logo" href="index.html" style="display:inline-flex;margin-bottom:18px"><div class="logo-mark">LED</div><div class="logo-text" style="color:#fff">LED Corretora<small>de Seguros</small></div></a>
+        <p class="ft-desc">Há mais de 15 anos protegendo famílias e empresas em São Paulo com as melhores soluções em seguros.</p>
+        <div class="ft-social">
+          <a class="fs" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="fs" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="fs" href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a class="fs" href="https://wa.me/5511976346441" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Seguros</h5><ul><li><a href="saude.html">Plano de Saúde</a></li><li><a href="auto.html">Seguro Auto</a></li><li><a href="residencial.html">Residencial</a></li><li><a href="vida.html">Seguro de Vida</a></li><li><a href="empresarial.html">Empresarial</a></li></ul></div>
+      <div class="ft-col"><h5>Empresa</h5><ul><li><a href="index.html#sobre">Sobre Nós</a></li><li><a href="index.html#parceiros">Parceiros</a></li><li><a href="index.html#contato">Contato</a></li></ul></div>
+      <div class="ft-col">
+        <h5>Contato</h5>
+        <div class="ft-contact"><i class="fa-solid fa-phone"></i><a href="tel:1145863330">(11) 4586-3330</a></div>
+        <div class="ft-contact"><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/5511976346441" target="_blank">(11) 97634-6441</a></div>
+        <div class="ft-contact"><i class="fa-solid fa-envelope"></i><a href="mailto:contato@ledcorretora.com">contato@ledcorretora.com</a></div>
+        <div class="ft-contact"><i class="fa-solid fa-location-dot"></i><span>R. Barão de Itobi, 63 — Jabaquara, SP</span></div>
+      </div>
+    </div>
+    <div class="ft-bottom"><p>© 2024 LED Corretora de Seguros. Todos os direitos reservados.</p><a href="index.html">Política de Privacidade</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20empresarial!" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({duration:700,once:true,offset:80});
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('sc',window.scrollY>60));
+  document.getElementById('hb').addEventListener('click',function(){const nl=document.querySelector('.nl');nl.style.display=nl.style.display==='flex'?'none':'flex';nl.style.flexDirection='column';nl.style.position='absolute';nl.style.top='70px';nl.style.left='0';nl.style.right='0';nl.style.background='rgba(11,31,58,.98)';nl.style.padding='20px 24px';nl.style.zIndex='999';});
+</script>
+</body>
+</html>

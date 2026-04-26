@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Seguro Residencial em São Paulo — LED Corretora. Porto Seguro, Allianz, HDI, Mapfre. Proteja sua casa. (11) 4586-3330."/>
+  <title>Seguro Residencial | LED Corretora de Seguros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --navy:#0b1f3a;--blue-d:#0f2d5e;--blue-m:#1a4a9e;--blue:#2563eb;--cyan:#00c6d4;--gold:#f59e0b;
+      --white:#fff;--g50:#f8fafc;--g200:#e2e8f0;--g600:#475569;--dark:#0b1f3a;
+      --page:#10b981;--page-d:#065f46
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--navy)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+    #nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .4s}
+    #nav.sc{background:rgba(11,31,58,.97);backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 4px 30px rgba(0,0,0,.35)}
+    .nw{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+    .logo-mark{width:46px;height:46px;background:linear-gradient(135deg,var(--blue-m),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px}
+    .logo-text{color:#fff;font-weight:800;font-size:1.2rem;line-height:1.1}
+    .logo-text small{display:block;font-size:.65rem;font-weight:400;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+    .nl{display:flex;align-items:center;gap:4px;list-style:none}
+    .nl a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.875rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all .2s}
+    .nl a:hover,.nl a.act{color:#fff;background:rgba(255,255,255,.1)}
+    .nav-wa{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue-m),var(--blue));color:#fff;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.875rem;text-decoration:none;transition:all .3s;white-space:nowrap}
+    .nav-wa:hover{transform:translateY(-2px)}
+    .hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+    .hb span{width:22px;height:2px;background:#fff;border-radius:2px}
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1920&q=80') center/cover no-repeat;opacity:.16}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(130deg,rgba(11,31,58,.98) 0%,rgba(6,95,70,.8) 60%,rgba(16,185,129,.25) 100%)}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:70px 70px}
+    .hw{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:55% 45%;gap:60px;align-items:center}
+    .bc{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+    .bc a,.bc span{font-size:.82rem;color:rgba(255,255,255,.45);text-decoration:none}
+    .bc a:hover{color:var(--page)}.bc .cur{color:var(--page);font-weight:600}.bc .sep{color:rgba(255,255,255,.15)}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,#6ee7b7,var(--page));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:36px;max-width:500px}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--page-d),var(--page));color:#fff;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 8px 28px rgba(16,185,129,.4);transition:all .3s;border:none;cursor:pointer;font-family:'Inter',sans-serif}
+    .btn-p:hover{transform:translateY(-3px)}
+    .btn-o{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;padding:15px 30px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.25);transition:all .3s}
+    .btn-o:hover{border-color:var(--page);color:var(--page)}
+    .hero-trust{display:flex;gap:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+    .ht-num{font-size:1.8rem;font-weight:800;color:#fff;line-height:1}
+    .ht-num span{color:var(--page)}
+    .ht-label{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:3px}
+    .hero-card{background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px}
+    .hc-title{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+    .hc-badge{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;font-size:.68rem;font-weight:700;padding:4px 12px;border-radius:50px}
+    .check-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .check-list li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.75);font-size:.875rem}
+    .check-list li .ci{width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);display:flex;align-items:center;justify-content:center;color:var(--page);font-size:.7rem;flex-shrink:0}
+    section{padding:96px 0}
+    .cnt{max-width:1280px;margin:0 auto;padding:0 24px}
+    .lbl{display:inline-block;color:var(--page-d);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    .ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;color:var(--dark);line-height:1.2;margin-bottom:14px}
+    .sub{font-size:1rem;color:var(--g600);line-height:1.7;max-width:580px}
+    .tc{text-align:center}.tc .sub{margin:0 auto}
+    .partners-bg{background:var(--g50)}
+    .sec-hd{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:52px}
+    .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .partner-card{background:#fff;border:1px solid var(--g200);border-radius:20px;padding:28px 20px;text-align:center;transition:all .35s;position:relative;overflow:hidden}
+    .partner-card:hover{border-color:var(--page);box-shadow:0 20px 50px rgba(16,185,129,.1);transform:translateY(-5px)}
+    .partner-card.featured{border-color:var(--gold);background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+    .partner-logo{width:80px;height:80px;border-radius:20px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+    .partner-name{font-weight:800;font-size:1rem;color:var(--dark);margin-bottom:6px}
+    .partner-desc{font-size:.8rem;color:var(--g600);line-height:1.5;margin-bottom:14px}
+    .partner-tag{display:inline-block;background:rgba(16,185,129,.1);color:var(--page-d);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:50px;border:1px solid rgba(16,185,129,.25)}
+    .feat-badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#fff;font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:50px}
+    .cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+    .cov-card{background:#fff;border:1px solid var(--g200);border-radius:20px;padding:28px;transition:all .35s;position:relative;overflow:hidden}
+    .cov-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--page-d),var(--page))}
+    .cov-card:hover{border-color:var(--page);box-shadow:0 20px 50px rgba(16,185,129,.1);transform:translateY(-4px)}
+    .cov-card-icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--page-d),var(--page));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin-bottom:18px}
+    .cov-card h3{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:8px}
+    .cov-card p{font-size:.85rem;color:var(--g600);line-height:1.6}
+    .hiw-bg{background:var(--g50)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px;position:relative}
+    .steps::before{content:'';position:absolute;top:40px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--page-d),var(--page));z-index:0}
+    .step{text-align:center;position:relative;z-index:1}
+    .step-n{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--page-d),var(--page));color:#fff;font-size:1.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 8px 28px rgba(16,185,129,.35)}
+    .step h4{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:8px}
+    .step p{font-size:.875rem;color:var(--g600);line-height:1.6}
+    .docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+    .doc-card{background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px;display:flex;align-items:flex-start;gap:16px;transition:all .3s}
+    .doc-card:hover{border-color:var(--page);box-shadow:0 12px 36px rgba(16,185,129,.1)}
+    .doc-icon{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(6,95,70,.08));display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--page-d);flex-shrink:0}
+    .doc-card h4{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+    .doc-card p{font-size:.82rem;color:var(--g600);line-height:1.5}
+    .faq-wrap{max-width:800px;margin:44px auto 0}
+    .faq-item{border:1px solid var(--g200);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:all .3s}
+    .faq-item.open{border-color:var(--page);box-shadow:0 8px 24px rgba(16,185,129,.1)}
+    .faq-q{padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .faq-q h4{font-size:.95rem;font-weight:700;color:var(--dark);flex:1}
+    .faq-icon{width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;color:var(--page-d);font-size:.75rem;transition:transform .3s;flex-shrink:0}
+    .faq-item.open .faq-icon{transform:rotate(180deg);background:var(--page);color:#fff}
+    .faq-a{display:none;padding:0 24px 20px}
+    .faq-a p{font-size:.88rem;color:var(--g600);line-height:1.7}
+    .faq-item.open .faq-a{display:block}
+    .cta-sec{background:linear-gradient(135deg,var(--navy) 0%,var(--blue-d) 50%,rgba(6,95,70,.4) 100%);position:relative;overflow:hidden}
+    .cta-inner{position:relative;z-index:1;text-align:center}
+    .cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;color:#fff;margin-bottom:16px}
+    .cta-inner p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.7;max-width:540px;margin:0 auto 36px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .cta-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:16px 32px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 8px 28px rgba(37,211,102,.35);transition:all .3s}
+    .cta-wa:hover{transform:translateY(-3px)}
+    .cta-tel{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);color:#fff;padding:16px 32px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem}
+    footer{background:var(--navy);padding:70px 0 30px;border-top:1px solid rgba(255,255,255,.06)}
+    .ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+    .ft-desc{color:rgba(255,255,255,.45);font-size:.875rem;line-height:1.7;margin-bottom:20px}
+    .ft-social{display:flex;gap:10px}
+    .fs{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:all .3s;font-size:.9rem}
+    .fs:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+    .ft-col h5{color:#fff;font-size:.875rem;font-weight:700;margin-bottom:18px}
+    .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .ft-col ul a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.85rem;transition:color .2s}
+    .ft-col ul a:hover{color:var(--cyan)}
+    .ft-contact{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+    .ft-contact i{color:var(--cyan);font-size:.9rem;margin-top:2px;flex-shrink:0;width:16px}
+    .ft-contact a,.ft-contact span{color:rgba(255,255,255,.45);font-size:.85rem;text-decoration:none;transition:color .2s;line-height:1.5}
+    .ft-contact a:hover{color:var(--cyan)}
+    .ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+    .ft-bottom p,.ft-bottom a{color:rgba(255,255,255,.3);font-size:.8rem;text-decoration:none}
+    .ft-bottom a:hover{color:var(--cyan)}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;text-decoration:none;box-shadow:0 6px 28px rgba(37,211,102,.5);animation:wapulse 2.5s ease-in-out infinite}
+    @keyframes wapulse{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.3)}50%{box-shadow:0 6px 28px rgba(37,211,102,.5),0 0 0 14px rgba(37,211,102,0)}}
+    @media(max-width:1024px){.hw{grid-template-columns:1fr;gap:40px}.hw .hero-card{display:none}.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}.cov-grid{grid-template-columns:1fr 1fr}.sec-hd{grid-template-columns:1fr}.docs-grid{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr;gap:32px}}
+    @media(max-width:768px){.nl{display:none}.hb{display:flex}.cov-grid{grid-template-columns:1fr}.docs-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.ft{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nw">
+    <a class="logo" href="index.html"><div class="logo-mark">LED</div><div class="logo-text">LED Corretora<small>de Seguros</small></div></a>
+    <ul class="nl">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="saude.html">Saúde</a></li>
+      <li><a href="auto.html">Auto</a></li>
+      <li><a href="residencial.html" class="act">Residencial</a></li>
+      <li><a href="vida.html">Vida</a></li>
+      <li><a href="empresarial.html">Empresarial</a></li>
+    </ul>
+    <a class="nav-wa" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20residencial." target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar Agora</a>
+    <div class="hb" id="hb"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-ov"></div><div class="hero-grid"></div>
+  <div class="hw">
+    <div>
+      <div class="bc"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">Seguro Residencial</span></div>
+      <div class="hero-badge"><i class="fa-solid fa-house-chimney"></i> Casa &amp; Apartamento</div>
+      <h1>Proteja seu Lar com o <em>Melhor Seguro</em></h1>
+      <p>Proteção completa para sua casa ou apartamento. Cobertura contra incêndio, roubo, alagamento, danos elétricos e muito mais. Seu lar merece a melhor proteção.</p>
+      <div class="hero-btns">
+        <a class="btn-p" href="https://wa.me/5511976346441?text=Quero%20cotação%20seguro%20residencial!" target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar pelo WhatsApp</a>
+        <a class="btn-o" href="tel:1145863330"><i class="fa-solid fa-phone"></i> (11) 4586-3330</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="ht-num">4<span>+</span></div><div class="ht-label">Seguradoras Parceiras</div></div>
+        <div><div class="ht-num">3<span>k+</span></div><div class="ht-label">Lares Protegidos</div></div>
+        <div><div class="ht-num">24<span>h</span></div><div class="ht-label">Assistência</div></div>
+        <div><div class="ht-num">15<span>+</span></div><div class="ht-label">Anos no Mercado</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-title">Coberturas Inclusas <span class="hc-badge">COMPLETO</span></div>
+      <ul class="check-list">
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Incêndio, raio e explosão</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Roubo e furto qualificado</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Alagamento e danos por água</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Danos elétricos</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Responsabilidade civil</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Assistência 24h (encanador, eletricista)</li>
+        <li><div class="ci"><i class="fa-solid fa-check"></i></div>Perda de aluguel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="partners-bg">
+  <div class="cnt">
+    <div class="sec-hd">
+      <div data-aos="fade-right">
+        <span class="lbl">Seguradoras Parceiras</span>
+        <h2 class="ttl">Líderes em Seguro Residencial</h2>
+        <p class="sub">Contamos com as maiores seguradoras do mercado para oferecer a melhor proteção ao seu imóvel.</p>
+      </div>
+      <div data-aos="fade-left">
+        <div style="background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(6,95,70,.05));border:1px solid rgba(16,185,129,.2);border-radius:20px;padding:28px">
+          <h4 style="font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:12px">Por que a LED?</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Comparação entre as melhores seguradoras</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Atendimento presencial ou online</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Apoio completo em sinistros</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--g600)"><i class="fa-solid fa-circle-check" style="color:var(--page)"></i>Renovação automática sem burocracia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="partner-grid">
+      <div class="partner-card featured" data-aos="fade-up" data-aos-delay="0">
+        <span class="feat-badge">⭐ DESTAQUE</span>
+        <div class="partner-logo" style="background:linear-gradient(135deg,#003399,#0052cc)"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="partner-name">Porto Seguro</div>
+        <div class="partner-desc">Referência em seguro residencial com a maior rede de assistência 24h e proteção completa.</div>
+        <span class="partner-tag">Líder de Mercado</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#003366,#0066b3)"><i class="fa-solid fa-house-lock"></i></div>
+        <div class="partner-name">Allianz</div>
+        <div class="partner-desc">Seguradora global com excelente cobertura residencial e serviços diferenciados de assistência.</div>
+        <span class="partner-tag">Global</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#cc6600,#ff8800)"><i class="fa-solid fa-house"></i></div>
+        <div class="partner-name">HDI Seguros</div>
+        <div class="partner-desc">Planos residenciais com excelente custo-benefício, coberturas flexíveis para casas e apartamentos.</div>
+        <span class="partner-tag">Custo-Benefício</span>
+      </div>
+      <div class="partner-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="partner-logo" style="background:linear-gradient(135deg,#8b0000,#cc0033)"><i class="fa-solid fa-home"></i></div>
+        <div class="partner-name">Mapfre</div>
+        <div class="partner-desc">Proteção completa com coberturas personalizadas para residências de todos os tamanhos.</div>
+        <span class="partner-tag">Cobertura Ampla</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up">
+      <span class="lbl">Coberturas</span>
+      <h2 class="ttl">O que está Coberto</h2>
+      <p class="sub">Proteção completa para seu imóvel, móveis, eletrodomésticos e responsabilidades com terceiros.</p>
+    </div>
+    <div class="cov-grid">
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="cov-card-icon"><i class="fa-solid fa-fire"></i></div>
+        <h3>Incêndio, Raio e Explosão</h3>
+        <p>Cobertura básica obrigatória. Indeniza danos ao imóvel causados por incêndio, raio ou explosão.</p>
+      </div>
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="cov-card-icon"><i class="fa-solid fa-mask"></i></div>
+        <h3>Roubo e Furto</h3>
+        <p>Protege eletrodomésticos, eletrônicos, joias e objetos de valor contra roubo ou furto qualificado.</p>
+      </div>
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="cov-card-icon"><i class="fa-solid fa-droplet"></i></div>
+        <h3>Alagamento e Danos Hídricos</h3>
+        <p>Cobre danos causados por infiltrações, vazamentos, chuvas fortes e rompimento de tubulações.</p>
+      </div>
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="cov-card-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Danos Elétricos</h3>
+        <p>Indeniza equipamentos danificados por variações de tensão, curto-circuito ou raios na rede elétrica.</p>
+      </div>
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="cov-card-icon"><i class="fa-solid fa-wrench"></i></div>
+        <h3>Assistência 24h</h3>
+        <p>Encanador, eletricista, chaveiro e vidraceiro a qualquer hora. Serviços de emergência residencial.</p>
+      </div>
+      <div class="cov-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="cov-card-icon"><i class="fa-solid fa-key"></i></div>
+        <h3>Responsabilidade Civil</h3>
+        <p>Proteção contra danos materiais ou corporais causados a terceiros no interior ou ao redor do imóvel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hiw-bg">
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up">
+      <span class="lbl">Processo</span>
+      <h2 class="ttl">Como Contratar?</h2>
+      <p class="sub">Seguro residencial fácil e rápido. Veja como é simples proteger sua casa:</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-aos="fade-up" data-aos-delay="0">
+        <div class="step-n">1</div>
+        <h4>Informe o imóvel</h4>
+        <p>Tipo (casa ou apto), área construída, CEP e valor estimado do imóvel e dos bens.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-n">2</div>
+        <h4>Compare cotações</h4>
+        <p>Apresentamos as melhores opções de cobertura e preço das principais seguradoras.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-n">3</div>
+        <h4>Personalize e contrate</h4>
+        <p>Escolha coberturas adicionais e assine digitalmente. Simples e sem papelada.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-n">4</div>
+        <h4>Lar protegido!</h4>
+        <p>Apólice ativa em horas. Assistência 24h disponível imediatamente após a contratação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up">
+      <span class="lbl">Documentação</span>
+      <h2 class="ttl">Documentos Necessários</h2>
+    </div>
+    <div class="docs-grid">
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="0"><div class="doc-icon"><i class="fa-solid fa-id-card"></i></div><div><h4>RG/CPF do Proprietário</h4><p>Documento de identidade e CPF do titular do seguro (proprietário ou locatário do imóvel).</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="60"><div class="doc-icon"><i class="fa-solid fa-file-contract"></i></div><div><h4>Escritura ou Contrato</h4><p>Escritura do imóvel ou contrato de locação. Comprova vínculo com o imóvel a ser segurado.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="120"><div class="doc-icon"><i class="fa-solid fa-house-flag"></i></div><div><h4>Endereço Completo</h4><p>Endereço completo com CEP, número, complemento e tipo do imóvel (casa, apto, sobrado).</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="180"><div class="doc-icon"><i class="fa-solid fa-ruler-combined"></i></div><div><h4>Área do Imóvel</h4><p>Metragem construída total disponível no IPTU, escritura ou planta do imóvel.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="240"><div class="doc-icon"><i class="fa-solid fa-coins"></i></div><div><h4>Valor de Reconstrução</h4><p>Valor estimado para reconstruir o imóvel, calculado por m² conforme tabela FIPE/CUB.</p></div></div>
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="300"><div class="doc-icon"><i class="fa-solid fa-tv"></i></div><div><h4>Lista de Bens</h4><p>Para cobertura de conteúdo (móveis, eletrodomésticos, eletrônicos), informe itens e valores.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--g50)">
+  <div class="cnt">
+    <div class="tc" data-aos="fade-up"><span class="lbl">Dúvidas</span><h2 class="ttl">Perguntas Frequentes</h2></div>
+    <div class="faq-wrap">
+      <div class="faq-item open" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>Quem pode contratar o seguro residencial?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Proprietários, locatários e usuários podem contratar. O locatário apresenta contrato de locação. O seguro protege o imóvel e/ou o conteúdo conforme a modalidade contratada.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>O seguro cobre danos causados por chuvas e alagamentos?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Sim, há coberturas específicas para alagamento, vendaval e chuva de granizo. Verifique se essas coberturas estão no seu plano ou podem ser adicionadas como complemento.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>Apartamento alugado precisa de seguro?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Muitos contratos exigem seguro incêndio. Além disso, é recomendado para proteger seus bens pessoais (conteúdo) e ter responsabilidade civil por danos ao vizinho.</p></div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')"><h4>Como funciona a assistência 24h?</h4><div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div></div>
+        <div class="faq-a"><p>Você liga para a central da seguradora a qualquer hora e um profissional (encanador, eletricista, chaveiro) é enviado ao seu endereço sem custo adicional dentro dos limites contratuais.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cnt">
+    <div class="cta-inner" data-aos="fade-up">
+      <h2>Proteja seu lar hoje mesmo</h2>
+      <p>Cotação rápida e gratuita. Nossa equipe encontra o melhor seguro para a sua casa.</p>
+      <div class="cta-btns">
+        <a class="cta-wa" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20residencial!" target="_blank"><i class="fa-brands fa-whatsapp"></i> Cotar via WhatsApp</a>
+        <a class="cta-tel" href="tel:1145863330"><i class="fa-solid fa-phone"></i> (11) 4586-3330</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cnt">
+    <div class="ft">
+      <div>
+        <a class="logo" href="index.html" style="display:inline-flex;margin-bottom:18px"><div class="logo-mark">LED</div><div class="logo-text" style="color:#fff">LED Corretora<small>de Seguros</small></div></a>
+        <p class="ft-desc">Há mais de 15 anos protegendo famílias e empresas em São Paulo com as melhores soluções em seguros.</p>
+        <div class="ft-social">
+          <a class="fs" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="fs" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="fs" href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a class="fs" href="https://wa.me/5511976346441" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h5>Seguros</h5><ul><li><a href="saude.html">Plano de Saúde</a></li><li><a href="auto.html">Seguro Auto</a></li><li><a href="residencial.html">Residencial</a></li><li><a href="vida.html">Seguro de Vida</a></li><li><a href="empresarial.html">Empresarial</a></li></ul></div>
+      <div class="ft-col"><h5>Empresa</h5><ul><li><a href="index.html#sobre">Sobre Nós</a></li><li><a href="index.html#parceiros">Parceiros</a></li><li><a href="index.html#contato">Contato</a></li></ul></div>
+      <div class="ft-col">
+        <h5>Contato</h5>
+        <div class="ft-contact"><i class="fa-solid fa-phone"></i><a href="tel:1145863330">(11) 4586-3330</a></div>
+        <div class="ft-contact"><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/5511976346441" target="_blank">(11) 97634-6441</a></div>
+        <div class="ft-contact"><i class="fa-solid fa-envelope"></i><a href="mailto:contato@ledcorretora.com">contato@ledcorretora.com</a></div>
+        <div class="ft-contact"><i class="fa-solid fa-location-dot"></i><span>R. Barão de Itobi, 63 — Jabaquara, SP</span></div>
+      </div>
+    </div>
+    <div class="ft-bottom"><p>© 2024 LED Corretora de Seguros. Todos os direitos reservados.</p><a href="index.html">Política de Privacidade</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511976346441?text=Quero%20cotação%20de%20seguro%20residencial!" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({duration:700,once:true,offset:80});
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('sc',window.scrollY>60));
+  document.getElementById('hb').addEventListener('click',function(){const nl=document.querySelector('.nl');nl.style.display=nl.style.display==='flex'?'none':'flex';nl.style.flexDirection='column';nl.style.position='absolute';nl.style.top='70px';nl.style.left='0';nl.style.right='0';nl.style.background='rgba(11,31,58,.98)';nl.style.padding='20px 24px';nl.style.zIndex='999';});
+</script>
+</body>
+</html>

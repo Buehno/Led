@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Bueno/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/56fd9027-9c2d-44ca-af49-f42fa12199be/a0af9931-9e4e-4392-bc33-c945708a29ee/skills/pptx/**)",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\Bueno\\\\Downloads\\\\Fluxo_Propostas_v7.pptx\")",
+      "Bash(pip install:*)",
+      "Bash(pip show:*)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "Bash(python -c \"import flask, anthropic, openpyxl, docx, PyPDF2; print\\('OK - todos os módulos disponíveis'\\)\")",
+      "Bash(python -c ':*)",
+      "Bash(start python:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:5000/)",
+      "mcp__Claude_Preview__preview_start",
+      "WebFetch(domain:ledcorretora.com)"
+    ]
+  }
+}
